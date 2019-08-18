@@ -1,1 +1,0 @@
-Video Encoding - VP8, H264
