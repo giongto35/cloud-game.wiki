@@ -1,5 +1,11 @@
+# Room
 Room is the core building block of Cloud Gaming stream in CloudRetro. Room Includes Game + Video Stream + Audio Stream + Input Stream. 
-- [func NewRoom(roomID string, game games.GameMetadata, onlineStorage *storage.Client, cfg worker.Config)](https://github.com/giongto35/cloud-game/blob/master/pkg/worker/room/room.go#L121):
+- [func NewRoom(roomID string, game games.GameMetadata, onlineStorage *storage.Client, cfg worker.Config)](https://github.com/giongto35/cloud-game/blob/master/pkg/worker/room/room.go#L121): Create a New Game Room: Initialize Game Emulator, Encoder, Video Stream Listener, Audio Stream Listener inside.
    - [for input := range peerconnection.InputChannel](https://github.com/giongto35/cloud-game/blob/master/pkg/worker/room/room.go#L270): Listen from PeerConnection Input Channel and pass input to WebRTC Input Data Channel.
    - [webRTC.ImageChannel <- webrtc.WebFrame{Data: data.Data, Timestamp: data.Timestamp}](https://github.com/giongto35/cloud-game/blob/master/pkg/worker/room/media.go#L120 ) : Pass image from emulator to WebRTC Video stream
    - [webRTC.AudioChannel <- audio](https://github.com/giongto35/cloud-game/blob/master/pkg/worker/room/media.go#L66) : Pass audio from emulator to WebRTC Audio Stream
+
+# Worker Pairing
+user first connect Coordinator. Coordinator first finds the best worker to user and setup peer to peer connection.
+- [func (o *Server) getBestWorkerClient(client *BrowserClient, zone string) (*WorkerClient, error)](https://github.com/giongto35/cloud-game/blob/master/pkg/coordinator/handlers.go#L245) : get Best Worker Client for new user
+- [bc.Send(cws.WSPacket{ID:   "init", Data: createInitPackage(}, nil)](https://github.com/giongto35/cloud-game/blob/master/pkg/coordinator/handlers.go#L232) : First init message that trigger peer to peer connection setup
