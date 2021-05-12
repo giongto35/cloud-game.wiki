@@ -1,5 +1,5 @@
 # Room
-Room is the core building block of Cloud Gaming stream in CloudRetro. Room Includes Game + Video Stream + Audio Stream + Input Stream. 
+Room is the core building block of Cloud Gaming stream in CloudRetro. Room Includes [Emulator](https://github.com/giongto35/cloud-game/blob/master/pkg/emulator/emulator.go) + [Encoder](https://github.com/giongto35/cloud-game/tree/master/pkg/encoder) + [WebRTC](https://github.com/giongto35/cloud-game/blob/master/pkg/webrtc/webrtc.go)
 - [func NewRoom(roomID string, game games.GameMetadata, onlineStorage *storage.Client, cfg worker.Config)](https://github.com/giongto35/cloud-game/blob/master/pkg/worker/room/room.go#L121): Create a New Game Room: Initialize Game Emulator, Encoder, Video Stream Listener, Audio Stream Listener inside.
    - [for input := range peerconnection.InputChannel](https://github.com/giongto35/cloud-game/blob/master/pkg/worker/room/room.go#L270): Listen from PeerConnection Input Channel and pass input to WebRTC Input Data Channel.
    - [webRTC.ImageChannel <- webrtc.WebFrame{Data: data.Data, Timestamp: data.Timestamp}](https://github.com/giongto35/cloud-game/blob/master/pkg/worker/room/media.go#L120 ) : Pass image from emulator to WebRTC Video stream
