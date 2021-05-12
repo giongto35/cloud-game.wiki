@@ -14,4 +14,4 @@ User firstly connects to Coordinator. Coordinator first finds the best worker to
 - [func (o *Server) getBestWorkerClient(client *BrowserClient, zone string) (*WorkerClient, error)](https://github.com/giongto35/cloud-game/blob/master/pkg/coordinator/handlers.go#L245) : get Best Worker Client for new user
 - [bc.Send(cws.WSPacket{ID:   "init", Data: createInitPackage(}, nil)](https://github.com/giongto35/cloud-game/blob/master/pkg/coordinator/handlers.go#L232) : First init message that trigger peer to peer connection setup
 - [func (o *Server) useragentRoutes(bc *BrowserClient)](https://github.com/giongto35/cloud-game/blob/master/pkg/coordinator/routes.go#L19) : User's Routing to setup Peer to Peer Connection
-   - [https://github.com/giongto35/cloud-game/blob/master/docs/STREAMING.md](https://github.com/giongto35/cloud-game/blob/master/docs/STREAMING.md) : Details of WebRTC connection setup
+   - [https://github.com/giongto35/cloud-game/blob/master/docs/STREAMING.md](https://github.com/giongto35/cloud-game/blob/master/docs/STREAMING.md) : Detailed flow of WebRTC connection setup
