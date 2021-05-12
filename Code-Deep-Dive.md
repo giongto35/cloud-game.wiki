@@ -7,7 +7,7 @@ Room is the core building block of Cloud Gaming stream in CloudRetro. Room Inclu
 
 # Worker a.k.a Streaming Server
 Worker runs multiple gaming sessions inside a worker. User communicates with Worker directly over P2P connection.
-- [func NewHandler(cfg worker.Config, wrk *Worker) *Handler](https://github.com/giongto35/cloud-game/blob/master/pkg/worker/handlers.go#L40) : Worker Handler includes Rooms, Cloud Storage, User Sessions, and connection with Coordinator.
+- [func NewHandler(cfg worker.Config, wrk *Worker) *Handler](https://github.com/giongto35/cloud-game/blob/master/pkg/worker/handlers.go#L40) : Worker Handler includes Rooms, [Cloud Storage](https://github.com/giongto35/cloud-game/blob/master/pkg/worker/cloud-storage/storage.go), User Sessions, and connection with Coordinator.
 
 # Worker Pairing
 User firstly connects to Coordinator. Coordinator first finds the best worker to user and setup WebRTC connection between user and worker. After WebRTC connection is setup, Coordinator is no longer involved.
