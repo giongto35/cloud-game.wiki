@@ -6,11 +6,11 @@ Room is the core building block of Cloud Gaming stream in CloudRetro. Room Inclu
    - [webRTC.AudioChannel <- audio](https://github.com/giongto35/cloud-game/blob/master/pkg/worker/room/media.go#L66) : Pass audio from emulator to WebRTC Audio Stream
 
 # Worker a.k.a Streaming Server
-Worker runs multiple gaming sessions inside a worker
+Worker runs multiple gaming sessions inside a worker. User communicates with Worker directly over P2P connection.
 - [func NewHandler(cfg worker.Config, wrk *Worker) *Handler](https://github.com/giongto35/cloud-game/blob/master/pkg/worker/handlers.go#L40) : Worker Handler includes Rooms, Cloud Storage, User Sessions, and connection with Coordinator.
 
 # Worker Pairing
-User firstly connects to Coordinator. Coordinator first finds the best worker to user and setup peer to peer connection.
+User firstly connects to Coordinator. Coordinator first finds the best worker to user and setup WebRTC connection between user and worker. After WebRTC connection is setup, Coordinator is no longer involved.
 - [func (o *Server) getBestWorkerClient(client *BrowserClient, zone string) (*WorkerClient, error)](https://github.com/giongto35/cloud-game/blob/master/pkg/coordinator/handlers.go#L245) : get Best Worker Client for new user
 - [bc.Send(cws.WSPacket{ID:   "init", Data: createInitPackage(}, nil)](https://github.com/giongto35/cloud-game/blob/master/pkg/coordinator/handlers.go#L232) : First init message that trigger peer to peer connection setup
 - [func (o *Server) useragentRoutes(bc *BrowserClient)](https://github.com/giongto35/cloud-game/blob/master/pkg/coordinator/routes.go#L19) : User's Routing to setup Peer to Peer Connection
