@@ -8,5 +8,6 @@
     1. [WebRTC](https://github.com/giongto35/cloud-game/wiki/WebRTC)
     1. [Video Encoding](https://github.com/giongto35/cloud-game/wiki/Video-Encoding-VP8,-H264)
     1. [Audio Encoding](https://github.com/giongto35/cloud-game/wiki/Audio-Encoding-Opus)
+    1. [Streaming](https://github.com/giongto35/cloud-game/wiki/Streaming)
 
 
