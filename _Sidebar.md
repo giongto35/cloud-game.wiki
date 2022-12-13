@@ -1,6 +1,7 @@
 1. [Overview](https://github.com/giongto35/cloud-game/wiki/Overview)
 1. [FAQ](https://github.com/giongto35/cloud-game/wiki/FAQ)
 1. [User Docs](https://github.com/giongto35/cloud-game/wiki/FAQ)
+1. [Screenshots](https://github.com/giongto35/cloud-game/wiki/Screenshots)
 1. [Dev Docs](https://github.com/giongto35/cloud-game/wiki/FAQ)
     1. [Infrastructure](https://github.com/giongto35/cloud-game/wiki/Infrastructure)
     1. [Code Deep Dive](https://github.com/giongto35/cloud-game/wiki/Code-Deep-Dive)
